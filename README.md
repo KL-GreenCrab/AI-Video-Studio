@@ -1,12 +1,16 @@
 # AI Video Studio
 
-Desktop application for video processing and Vietnamese subtitles. The project targets Windows 11 and Python 3.12.
+AI Video Studio is a Windows desktop project for video processing and Vietnamese subtitles. The Phase 1 build provides a minimal PySide6 window, YAML configuration, logging, and an environment report.
 
-From the project root in PowerShell:
+## Install and run
+
+Use Windows 11 and Python 3.12. Install FFmpeg and ffprobe and make both available on `PATH` to pass the environment checks.
+
+From the cloned project root in PowerShell:
 
 ```powershell
-git status --short --branch
-.\.venv\Scripts\python.exe --version
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e .
 .\.venv\Scripts\python.exe -B main.py
 ```
 

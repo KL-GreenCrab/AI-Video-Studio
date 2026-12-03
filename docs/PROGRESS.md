@@ -66,6 +66,10 @@ Last updated: 2026-12-03 (Step 08 workspace checks).
 - `python -B main.py --smoke-test` passed offscreen. The native Windows backend also passed in Step 07 on the same GUI code.
 - `git check-ignore` confirmed the sample virtual environment, workspace, model, cache, log, secret, and media paths were ignored. The Git milestone for this foundation snapshot is `v0.1.0`.
 
+## Public repository preparation — Verified on 2026-12-03
+- Declared the five runtime packages and the two development tools in `pyproject.toml`. Updated installation instructions in the README and development guide.
+- Installed from `pip install -e '.[dev]'` in a new Python 3.12 virtual environment. Without setting `PYTHONPATH`, pytest reported `16 passed`, Ruff and `pip check` passed, the environment report returned `ready: true`, and the offscreen GUI smoke test passed.
+
 ## Not yet verified / not performed
 - User acceptance of Phase 1 and permission to begin Phase 2.
 - Any real download, video processing, ASR, OCR, translation or export.
