@@ -1,0 +1,44 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Environment
+.env
+.env.local
+
+# AI Models
+models/
+*.pth
+*.onnx
+*.safetensors
+
+# Application data
+workspace/
+cache/
+logs/
+*.log
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.m4v
+*.flv
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.aac
+*.ogg
+
+# Build artifacts
+build/
+dist/
+*.spec
+
+# Editor
+.vscode/
+.cursor/

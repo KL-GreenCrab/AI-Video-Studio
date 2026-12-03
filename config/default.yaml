@@ -1,0 +1,3 @@
+# Relative paths are resolved from the project root.
+log_dir: workspace/logs
+output_dir: workspace/output
