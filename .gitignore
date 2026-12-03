@@ -4,10 +4,14 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .ruff_cache/
+*.egg-info/
 
 # Environment
 .env
-.env.local
+.env.*
+!.env.example
+*.pem
+*.key
 
 # AI Models
 models/
