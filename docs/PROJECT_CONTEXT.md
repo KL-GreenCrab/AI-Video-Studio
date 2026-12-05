@@ -96,8 +96,8 @@ The tree describes the foundation layout. See `PROGRESS.md` for verified impleme
 - `pytest` and `ruff` pass; user supplies evidence.
 - User explicitly confirms permission to move to Phase 2.
 
-## 7. Remaining phases (do not start yet)
-2. PySide6 input GUI and video preview/metadata.
+## 7. Phase 2 and remaining phases
+2. PySide6 input GUI and video preview/metadata. The user accepted Phase 1 and approved the metadata step on 2026-12-05. Start with a standalone ffprobe adapter and typed `VideoInfo`, followed by background metadata loading in the GUI, then Qt Multimedia preview on Windows.
 3. Douyin download manager.
 4. Chinese/English speech recognition and OCR.
 5. ASR/OCR text fusion, contextual translation, SRT generator/editor.
@@ -106,6 +106,7 @@ The tree describes the foundation layout. See `PROGRESS.md` for verified impleme
 8. Benchmark, test, document and package Windows application.
 
 ## 8. Quality and safety
+- Push to GitHub after completing a phase or when an exceptional situation calls for an additional backup.
 - Never overwrite source videos or leak local credentials into logs/repository.
 - Validate downloaded files and URLs; maintain proper access permissions and content usage rights.
 - Test models and CUDA/runtime versions against GTX 1650 4 GB before selecting heavy model settings.

@@ -1,12 +1,12 @@
 # AI Video Studio — Progress & Evidence
 
-Last updated: 2026-12-03 (Step 08 workspace checks).
+Last updated: 2026-12-05 (Phase 2 preview workspace checks).
 
 ## Current status
-- **Active phase:** Phase 1 — Foundation.
+- **Latest completed phase:** Phase 2 — Local video input, metadata and preview.
 - **Verified:** Steps 01–07 — Environment survey, project initialization, baseline dependencies, YAML configuration, logging and exceptions, environment reporting, and minimal desktop window.
-- **Phase 1 acceptance:** Technical checks passed. User acceptance and explicit Phase 2 approval are pending.
-- **Phase 2:** NOT AUTHORIZED. Do not proceed without Phase 1 acceptance and explicit user approval.
+- **Phase 1 acceptance:** The user accepted Phase 1 and explicitly approved the first Phase 2 step on 2026-12-05.
+- **Phase 2:** All three implementation steps are Verified in the Windows workspace. The user confirmed Phase 2 completion on 2026-12-05.
 
 ## Verified environment (from user-reported command output)
 | Item | Result |
@@ -70,8 +70,29 @@ Last updated: 2026-12-03 (Step 08 workspace checks).
 - Declared the five runtime packages and the two development tools in `pyproject.toml`. Updated installation instructions in the README and development guide.
 - Installed from `pip install -e '.[dev]'` in a new Python 3.12 virtual environment. Without setting `PYTHONPATH`, pytest reported `16 passed`, Ruff and `pip check` passed, the environment report returned `ready: true`, and the offscreen GUI smoke test passed.
 
+## Phase 2 step 01 — Local video metadata — Verified on 2026-12-05
+
+- Added `domain/video_info.py` and `infrastructure/media/ffprobe.py` with `VideoProbeError` in `core/exceptions.py`. The reader returns metadata for the first non-cover video stream and first audio stream, when available.
+- With `src` on `PYTHONPATH`, `python -B -m pytest -q -p no:cacheprovider tests` reported `24 passed`. The cases include real ffprobe runs on generated video with and without audio, a Unicode path with spaces, source preservation, and a corrupt file, plus missing file/tool, timeout and invalid metadata.
+- `python -B -m ruff check --no-cache main.py src scripts tests` and `python -B -m pip check` passed. `python -B main.py --smoke-test` opened and closed the window using the offscreen Qt backend.
+- No blockers for the metadata step. The next planned step is GUI file selection and background metadata loading.
+
+## Phase 2 step 02 — GUI video selection and background metadata — Verified on 2026-12-05
+
+- Added a video file picker and metadata display in `gui/main_window.py`, with a Qt worker in `gui/metadata_worker.py` calling the existing reader. One request runs at a time. A close request during reading takes effect when the worker finishes.
+- With `src` on `PYTHONPATH`, `python -B -m pytest -q -p no:cacheprovider tests` reported `26 passed`. GUI tests use a simulated picker and reader to exercise event processing during a pending read, metadata display, recovery after a read error, and cancel behavior. The existing media tests still exercise real ffprobe.
+- Ruff and `pip check` passed. `python -B main.py --smoke-test` passed with the default Qt backend and offscreen. The native file picker was not exercised interactively.
+- No blockers for this step. The next planned step is Qt Multimedia preview on Windows.
+
+## Phase 2 step 03 — Qt Multimedia preview — Verified on 2026-12-05
+
+- Added a preview widget in `gui/video_preview.py` and linked it to successful metadata reads in `gui/main_window.py`. Playback starts on demand. Selecting a new file clears the previous source and frame while its metadata loads. Cancelling the picker keeps the current source.
+- With `src` on `PYTHONPATH`, `python -B -m pytest -q -p no:cacheprovider tests` reported `27 passed`. The preview integration test used two generated MP4 clips with Unicode names, real ffprobe and Qt Multimedia, and a simulated picker. It verified frame decoding, play, pause, seek, source/metadata synchronization, picker cancellation, and a corrupt-file transition.
+- Extended the preview integration test with an AAC audio track and a silent second clip. Qt emitted a nonempty decoded audio buffer. The metadata showed AAC, 48 kHz and one channel, then showed no audio after switching files. The full suite still reported `27 passed`.
+- Ruff, `pip check`, and the default and offscreen `python -B main.py --smoke-test` passed. Native file-picker interaction and audible speaker output remain for manual acceptance.
+- The user confirmed Phase 2 completion on 2026-12-05 and requested the Phase 2 commit and GitHub push before Phase 3. No separate manual test log was supplied.
+
 ## Not yet verified / not performed
-- User acceptance of Phase 1 and permission to begin Phase 2.
 - Any real download, video processing, ASR, OCR, translation or export.
 
 ## Phase 1 task checklist
@@ -83,11 +104,10 @@ Last updated: 2026-12-03 (Step 08 workspace checks).
 - [x] Step 06 — Environment checker and report.
 - [x] Step 07 — Minimal GUI and smoke test.
 - [x] Step 08 — Final technical checks and Git milestone `v0.1.0`.
-- [ ] User acceptance of Phase 1 and explicit authorization to start Phase 2.
+- [x] User acceptance of Phase 1 and explicit authorization to start Phase 2.
 
 ## Next interaction with Codex
-1. Read `AGENTS.md`, `docs/PROJECT_CONTEXT.md`, and `docs/PROGRESS.md`.
-2. Review the Phase 1 evidence and wait for the user to explicitly approve starting Phase 2.
+Publish the Phase 2 milestone on the existing GitHub branch. The next planned phase is the Douyin download manager.
 
 ## How to update this file
 When a step passes on the user's machine, record:

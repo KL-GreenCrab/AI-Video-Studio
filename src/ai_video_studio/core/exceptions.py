@@ -11,3 +11,7 @@ class ConfigError(ApplicationError, ValueError):
 
 class LoggingSetupError(ApplicationError):
     """The application's file logger could not be initialized."""
+
+
+class VideoProbeError(ApplicationError):
+    """Metadata could not be read from a local video."""
